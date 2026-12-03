@@ -70,7 +70,19 @@ footer{margin-top:48px;padding-top:16px;border-top:1px solid var(--line);font-si
 @keyframes pop{from{transform:scale(0);opacity:0}to{transform:scale(1);opacity:1}}
 circle.new{transform-box:fill-box;transform-origin:center;animation:pop .35s cubic-bezier(.3,1.5,.6,1) both}
 @media (prefers-reduced-motion:reduce){circle.new{animation:none}.meter .f{transition:none}}
-@media(max-width:820px){.stage{grid-template-columns:minmax(0,1fr)}.panel{order:-1}}
+.stage{grid-template-columns:minmax(0,430px) minmax(0,1fr);gap:28px;align-items:stretch}
+.machine{margin:0}
+.machine svg{display:block;width:100%;height:auto}
+.panel{display:flex;flex-direction:column;justify-content:flex-start;gap:28px}
+.panel .big{font-size:clamp(64px,9vw,104px)}
+.panel .result p:not(.big){font-size:17px;margin:10px 0 18px}
+.panel .stats{gap:12px;margin-top:22px}
+.panel .stats div{padding:16px 14px}
+.panel .stats b{font-size:32px}
+.panel .stats span{font-size:13.5px}
+.pond{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.25fr);gap:24px;align-items:start;margin-top:28px;padding:22px}
+.pond .inpond{margin-top:0}
+@media(max-width:820px){.stage{grid-template-columns:minmax(0,1fr)}.panel{order:-1}.machine svg{max-width:420px;margin:0 auto}.pond{grid-template-columns:minmax(0,1fr)}}
 @media(max-width:600px){table{font-size:13px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px}.stack td{display:flow-root;border:0;padding:3px 0 3px 8em}.stack td::before{content:attr(data-l);float:left;width:7.5em;margin-left:-8em;font-weight:700}}
 </style>
 </head>
@@ -84,13 +96,23 @@ circle.new{transform-box:fill-box;transform-origin:center;animation:pop .35s cub
 </div>
 
 <section class="stage">
-  <div class="pond" aria-label="Your applications this week">
-    <div id="lanes"></div>
-    <p class="key">One dot is one application this week. A bigger dot means a bigger chance of an interview.</p>
-    <h2 class="inpond">What's going on</h2>
-    <div class="why" id="why"></div>
-  </div>
+  <figure class="machine">
+    <svg id="claw" viewBox="370 190 1180 2045" role="img" aria-label="A claw machine full of job postings and junk">
+      <image href="claw-cabinet.webp" x="370" y="190" width="1180" height="2045"/>
+      <text x="880" y="428" text-anchor="middle" font-family="Fraunces,Georgia,serif" font-weight="600" font-size="86" fill="#155E5C" style="font-variation-settings:'SOFT' 100">The Job Hunt</text>
+      <rect x="1100" y="2048" width="172" height="144" fill="rgb(230,231,200)"/>
+      <line x1="560" y1="668" x2="1255" y2="668" stroke="#2A2018" stroke-width="8" stroke-linecap="round"/>
+      <rect x="1122" y="1436" width="136" height="162" fill="#155E5C" opacity=".16"/>
+      <rect x="1116" y="1426" width="148" height="16" rx="4" fill="#155E5C"/>
+      <g id="clawArm"><rect x="-44" y="-18" width="88" height="30" rx="8" fill="#2A2018"/><line id="cable" x1="0" y1="0" x2="0" y2="40" stroke="#2A2018" stroke-width="6"/><g id="head"><path id="lp" fill="none" stroke="#2A2018" stroke-width="8" stroke-linecap="round" stroke-linejoin="round"/><path id="rp" fill="none" stroke="#2A2018" stroke-width="8" stroke-linecap="round" stroke-linejoin="round"/><rect x="-22" y="0" width="44" height="26" rx="9" fill="#155E5C" stroke="#2A2018" stroke-width="4"/></g></g>
+      <g id="items"></g>
+      <path d="M600 690 L660 690 L575 1000 L560 1000 Z M690 690 L705 690 L620 1000 L606 1000 Z" fill="#fff" opacity=".35" pointer-events="none"/>
+      <rect x="1166" y="1792" width="164" height="122" rx="10" fill="#2A2018"/>
+      <g id="flap"><rect x="1166" y="1792" width="164" height="122" rx="10" fill="#D9C4A3" stroke="#2A2018" stroke-width="5"/><text x="1248" y="1866" text-anchor="middle" font-family="DM Sans,system-ui,sans-serif" font-weight="700" font-size="30" fill="#2A2018" letter-spacing="3">PUSH</text></g>
+    </svg>
+  </figure>
   <div class="panel">
+    <div class="controls">
     <label for="hours">Hours a week on the search <output id="hoursV"></output></label>
     <input id="hours" type="range" min="1" max="40" step="1" value="10">
     <p class="hint">All methods together.</p>
@@ -98,6 +120,7 @@ circle.new{transform-box:fill-box;transform-origin:center;animation:pop .35s cub
     <input id="share" type="range" min="0" max="100" step="5" value="0">
     <p class="hint">Referrals first, then tailored applications. The rest goes to quick generic ones.</p>
     <p class="hint">These are starting assumptions. Scroll down to reset them for your search.</p>
+    </div>
     <div class="result">
       <p class="big" id="rP"></p>
       <p>chance of at least one offer in 12 weeks</p>
@@ -109,6 +132,17 @@ circle.new{transform-box:fill-box;transform-origin:center;animation:pop .35s cub
         <div><b id="rW"></b><span>weeks to a 50% chance</span></div>
       </div>
     </div>
+  </div>
+</section>
+
+<section class="pond" aria-label="Your applications this week">
+  <div class="pwhy">
+    <h2 class="inpond">What's going on</h2>
+    <div class="why" id="why"></div>
+  </div>
+  <div class="plan">
+    <div id="lanes"></div>
+    <p class="key">One dot is one application this week. A bigger dot means a bigger chance of an interview.</p>
   </div>
 </section>
 
@@ -232,6 +266,109 @@ function explain(m,base,S){
   return out;
 }
 
+const CLAW=(()=>{
+  const svg=$('claw');if(!svg)return null;
+  const RAIL=668,PARK={x:700,L:40},HOLE={x:1190},CSC=1.7,TIP=80*CSC,CX=835,FLOOR=1560,PER_H=9,MAXI=120;
+  const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const ART={
+    bld:(l,star)=>`<rect x="-30" y="-36" width="60" height="80" rx="4" fill="#155E5C" stroke="#2A2018" stroke-width="3"/><rect x="-35" y="-46" width="70" height="14" rx="4" fill="#2A2018"/><rect x="-21" y="-28" width="42" height="26" rx="4" fill="#F8F0E3"/><text y="-7" text-anchor="middle" font-family="Fraunces,Georgia,serif" font-weight="700" font-size="25" fill="#155E5C">${l}</text><rect x="-20" y="4" width="13" height="10" fill="#F8F0E3"/><rect x="7" y="4" width="13" height="10" fill="#F8F0E3"/><rect x="-20" y="20" width="13" height="10" fill="#F8F0E3"/><rect x="7" y="20" width="13" height="10" fill="#F8F0E3"/><rect x="-6" y="30" width="12" height="14" fill="#F8F0E3"/>`+(star?`<circle cx="30" cy="-42" r="15" fill="#F8F0E3" stroke="#155E5C" stroke-width="3.5"/><text x="30" y="-35" text-anchor="middle" font-size="19" fill="#155E5C">★</text>`:''),
+    ticket:()=>`<path d="M-50 -28 h100 v16 a10 10 0 0 0 0 24 v16 h-100 v-16 a10 10 0 0 0 0 -24 z" fill="#E7D7BE" stroke="#155E5C" stroke-width="4"/><text y="-1" text-anchor="middle" font-family="DM Sans,system-ui,sans-serif" font-weight="700" font-size="15" fill="#155E5C" letter-spacing="1">REFERRAL</text><text y="19" text-anchor="middle" font-size="15" fill="#155E5C">★ ★ ★</text>`,
+    boot:()=>`<g transform="translate(-16,0)"><path d="M-14 -40 h28 v46 h18 q16 0 16 16 v10 h-62 z" fill="#8A6A4F" stroke="#2A2018" stroke-width="3" stroke-linejoin="round"/><rect x="-14" y="28" width="62" height="9" rx="2" fill="#5E4632" stroke="#2A2018" stroke-width="3"/><path d="M-6 -28 h12 M-6 -18 h12 M-6 -8 h12" stroke="#E7D7BE" stroke-width="3"/></g>`,
+    can:()=>`<rect x="-24" y="-30" width="48" height="62" rx="4" fill="#B9B6A6" stroke="#2A2018" stroke-width="3"/><rect x="-24" y="-8" width="48" height="20" fill="#D9C4A3"/><ellipse cx="0" cy="-30" rx="24" ry="7" fill="#D6D3C4" stroke="#2A2018" stroke-width="3"/><path d="M-12 22 l8 6 M10 -20 l6 4" stroke="#2A2018" stroke-width="2.5"/>`,
+    spam:()=>`<rect x="-40" y="-26" width="80" height="52" rx="4" fill="#FFFBF2" stroke="#2A2018" stroke-width="3"/><path d="M-40 -26 L0 2 L40 -26" fill="none" stroke="#2A2018" stroke-width="3"/><rect x="-28" y="4" width="56" height="18" rx="3" fill="#2A2018"/><text y="18" text-anchor="middle" font-family="DM Sans,system-ui,sans-serif" font-weight="700" font-size="14" fill="#FFFBF2" letter-spacing="2">SPAM</text>`,
+    poop:()=>`<ellipse cx="0" cy="24" rx="36" ry="14" fill="#7A5634" stroke="#2A2018" stroke-width="3"/><ellipse cx="0" cy="4" rx="27" ry="13" fill="#7A5634" stroke="#2A2018" stroke-width="3"/><ellipse cx="0" cy="-14" rx="17" ry="11" fill="#7A5634" stroke="#2A2018" stroke-width="3"/><path d="M-2 -24 q8 -10 2 -18" fill="none" stroke="#2A2018" stroke-width="3" stroke-linecap="round"/><circle cx="-9" cy="2" r="6" fill="#FFFBF2"/><circle cx="9" cy="2" r="6" fill="#FFFBF2"/><circle cx="-8" cy="3" r="2.5" fill="#2A2018"/><circle cx="10" cy="3" r="2.5" fill="#2A2018"/><path d="M-9 14 q9 7 18 0" fill="none" stroke="#2A2018" stroke-width="3" stroke-linecap="round"/>`
+  };
+  const JUNK=['spam','boot','poop','spam','boot','poop','can'],LET='ABCDEFGHJKLMNPRSTW';
+  const deck=(src,seed)=>{const a=[...src],r=prng(seed);for(let i=a.length-1;i>0;i--){const j=Math.floor(r()*(i+1));[a[i],a[j]]=[a[j],a[i]];}return a;};
+  const artFor=o=>o.k==='ticket'?ART.ticket():o.k==='junk'?ART[o.j]():ART.bld(o.L,o.k==='tail');
+  const prng=s=>()=>{s|=0;s=s+0x6D2B79F5|0;let t=Math.imul(s^s>>>15,1|s);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296;};
+  const gItems=$('items'),arm=$('clawArm'),cable=$('cable'),head=$('head'),lp=$('lp'),rp=$('rp'),flap=$('flap');
+  const place=(it,x,y,rot,s,op)=>{it.cx=x;it.cy=y;it.el.setAttribute('transform',`translate(${x.toFixed(1)},${y.toFixed(1)}) rotate(${(rot??it.rot).toFixed(1)}) scale(${(s??it.s).toFixed(3)})`);if(op!==undefined)it.el.style.opacity=op;};
+  let items=[];
+  // the week's mix of applications as a heap: rows from the floor up, each row narrower; upper rows sit behind and a little smaller
+  function buildPile(m){
+    const cnt=[['tail',m.tail],['fit',m.genFit],['junk',m.genPoor],['ticket',m.refs]];
+    const apps=cnt.reduce((a,c)=>a+c[1],0),want=Math.max(24,Math.min(MAXI,Math.round(PER_H*m.H))),f=apps?want/apps:0;
+    let arr=[];cnt.forEach(([k,n])=>{for(let i=0;i<Math.round(n*f);i++)arr.push(k);});
+    const tickets=arr.filter(k=>k==='ticket');arr=arr.filter(k=>k!=='ticket');
+    const sh=prng(42);for(let i=arr.length-1;i>0;i--){const j=Math.floor(sh()*(i+1));[arr[i],arr[j]]=[arr[j],arr[i]];}
+    // a couple of referral tickets sit in the bottom corners, the rest on top
+    const n0=Math.floor(550/50)+1,low=tickets.splice(0,Math.min(2,Math.floor(tickets.length/2)));
+    if(low[0])arr.splice(0,0,low[0]);if(low[1])arr.splice(Math.min(arr.length,n0-1),0,low[1]);
+    arr=arr.concat(tickets);
+    const letters=deck(LET,7);let nb=0,nj=0;
+    const rows=[];for(let i=0,r=0;i<arr.length;r++){const w=Math.max(330,550*(1-r*.045)),n=Math.max(2,Math.floor(w/50)+1);rows.push(arr.slice(i,i+n));i+=n;}
+    items=[];let html='';const order=[];
+    rows.forEach((row,r)=>row.forEach((k,c)=>{const q=prng(500+r*37+c*11),w=Math.max(330,550*(1-r*.045));
+      const x=row.length>1?CX-w/2+c*(w/(row.length-1))+(q()-.5)*24:CX+(q()-.5)*30,y=FLOOR-r*46+(q()-.5)*14;
+      const rot=k==='ticket'?-8+(q()-.5)*6:(q()-.5)*(k==='junk'?72:28),s=Math.max(1.02,1.34-r*.035);
+      order.push({k,x,y,rot,s,r,L:k==='tail'||k==='fit'?letters[nb++%letters.length]:'',j:k==='junk'?JUNK[nj++%JUNK.length]:''});}));
+    // keep one SPAM envelope in the front row where it can be read
+    const front=order.filter(o=>o.r===0&&o.k==='junk');if(front.length&&!front.some(o=>o.j==='spam'))front.sort((a,b)=>Math.abs(a.x-CX)-Math.abs(b.x-CX))[0].j='spam';
+    order.sort((a,b)=>b.r-a.r);
+    gItems.innerHTML=order.map((o,i)=>`<g id="pi${i}">${artFor(o)}</g>`).join('');
+    items=order.map((o,i)=>{const it={...o,el:$('pi'+i)};place(it,o.x,o.y,o.rot,o.s,'1');return it;});
+  }
+  function haul(m){
+    const v=[['ticket',m.refs*m.iR*12],['tail',m.tail*m.iT*12],['fit',m.genFit*m.iG*12],['junk',m.genPoor*m.iP*12]];
+    const tot=Math.round(v.reduce((a,b)=>a+b[1],0));const fl=v.map(([k,x])=>({k,x,n:Math.floor(x),rem:x-Math.floor(x)}));
+    let left=tot-fl.reduce((a,b)=>a+b.n,0);[...fl].sort((a,b)=>b.rem-a.rem).forEach(e=>{if(left>0){e.n++;left--;}});
+    return{tot,fl};
+  }
+  // pick the bundle: up to 8 items whose mix follows where the interviews come from
+  function pickBundle(h){
+    const size=Math.min(8,h.tot);if(!size)return[];
+    const want=h.fl.map(e=>({k:e.k,n:Math.floor(e.x/Math.max(1e-9,h.fl.reduce((a,b)=>a+b.x,0))*size),rem:0}));
+    want.forEach((w,i)=>{const share=h.fl[i].x/h.fl.reduce((a,b)=>a+b.x,0)*size;w.rem=share-w.n;});
+    let left=size-want.reduce((a,b)=>a+b.n,0);[...want].sort((a,b)=>b.rem-a.rem).forEach(w=>{if(left>0){w.n++;left--;}});
+    const pool=[...items].sort((a,b)=>(a.y-b.y)+Math.abs(a.x-CX)*.3-Math.abs(b.x-CX)*.3);
+    const out=[];const take=(k,n)=>{for(const it of pool){if(n<=0)break;if(it.k===k&&!out.includes(it)){out.push(it);n--;}}return n;};
+    want.forEach(w=>{let miss=take(w.k,w.n);if(miss>0&&w.k!=='junk'){for(const alt of ['tail','fit','ticket'])miss=take(alt,miss);}if(miss>0)take('junk',miss);});
+    return out;
+  }
+  const prong=(s,o)=>`M${s*14} 22 Q${s*(18+36*o)} 46 ${s*(8+30*o)} 76 L${s*(1+14*o)} 82`;
+  let cur={x:PARK.x,L:PARK.L,o:1};
+  function setClaw(x,L,o){cur={x,L,o};arm.setAttribute('transform',`translate(${x.toFixed(1)},${RAIL}) scale(${(CSC/1.3).toFixed(3)},1)`);cable.setAttribute('y2',L.toFixed(1));head.setAttribute('transform',`translate(0,${L.toFixed(1)}) scale(${(1.3/CSC*CSC).toFixed(3)},${CSC})`);lp.setAttribute('d',prong(-1,o));rp.setAttribute('d',prong(1,o));}
+  const ease=e=>e<.5?2*e*e:1-Math.pow(-2*e+2,2)/2,lerp=(a,b,k)=>a+(b-a)*k;
+  const tween=(t,to,extra)=>{let f;return{t,start(){f={...cur};},f(e){const k=ease(e);setClaw(lerp(f.x,to.x??f.x,k),lerp(f.L,to.L??f.L,k),lerp(f.o,to.o??f.o,k));extra&&extra(k);}};};
+  const call=(t,fn,start)=>({t,f:fn,start});
+  const setFlap=s=>flap.setAttribute('transform',`translate(0,1792) scale(1,${s.toFixed(3)}) translate(0,-1792)`);
+  const SLOTS=[[0,0],[-60,-6],[60,-6],[-30,-52],[30,-52],[0,-98],[-62,-96],[62,-96]];
+  let segs=[],si=0,segStart=0,raf=0,visible=false,seen=false,timer=0,plan=null;
+  function tick(now){
+    if(!segStart)segStart=now;let guard=0;
+    while(si<segs.length&&guard++<200){const s=segs[si];if(!s.on){s.on=1;s.start&&s.start();}const e=s.t>0?Math.min(1,(now-segStart)/1000/s.t):1;s.f(e);if(e<1)break;si++;segStart+=s.t*1000;}
+    raf=si<segs.length&&visible?requestAnimationFrame(tick):0;
+  }
+  function grab(){
+    if(!plan)return;const bundle=pickBundle(plan.h);
+    const tx=bundle.length?Math.min(1010,Math.max(660,bundle.reduce((a,b)=>a+b.x,0)/bundle.length)):CX;
+    const tipY=bundle.length?Math.min(FLOOR-40,bundle.reduce((a,b)=>Math.max(a,b.y),0)-10):FLOOR-200;
+    const Lg=tipY-RAIL-TIP,grip=()=>({x:cur.x,y:RAIL+cur.L+TIP-30});
+    const near=items.filter(it=>!bundle.includes(it)&&Math.abs(it.x-tx)<170&&it.y<tipY+70);
+    const pushed=k=>near.forEach(it=>{const d=1-Math.abs(it.x-tx)/170,sx=Math.sign(it.x-tx)||1;place(it,it.x+sx*26*d*k,it.y+20*d*k);});
+    const hold=(sc=.82)=>bundle.forEach((it,i)=>{const g=grip(),o=SLOTS[i];place(it,g.x+o[0],g.y+o[1],it.rot*.3,it.s*sc);});
+    let from=[];
+    segs=[call(.35,()=>{}),tween(1.2,{x:tx}),tween(1.7,{L:Lg},k=>pushed(Math.max(0,(k-.55)/.45))),
+      call(.7,e=>{const k=ease(e);setClaw(cur.x,cur.L,1-.75*k);const g=grip();bundle.forEach((it,i)=>{const o=SLOTS[i];place(it,lerp(from[i].x,g.x+o[0],k),lerp(from[i].y,g.y+o[1],k),lerp(it.rot,it.rot*.3,k),lerp(it.s,it.s*.82,k));});},()=>{from=bundle.map(it=>({x:it.cx,y:it.cy}));}),
+      call(.3,()=>{}),
+      tween(1.7,{L:PARK.L},k=>{hold();pushed(1-k);}),tween(1.3,{x:HOLE.x},()=>hold()),tween(.3,{o:1}),
+      call(.5,e=>{bundle.forEach((it,i)=>{const o=SLOTS[i];place(it,HOLE.x+o[0]*.6,lerp(RAIL+PARK.L+TIP-30+o[1],1580,e*e),it.rot*.3,it.s*.82,String(1-e));});}),
+      call(.25,e=>setFlap(1-.85*e)),call(.4,e=>setFlap(.15+.85*e)),
+      call(0,()=>bundle.forEach(it=>{it.el.style.display='none';})),tween(1.2,{x:PARK.x})];
+    si=0;segStart=0;cancelAnimationFrame(raf);raf=visible?requestAnimationFrame(tick):0;
+  }
+  new IntersectionObserver(es=>{visible=es[0].isIntersecting;if(visible&&!seen&&!reduce){seen=true;grab();}else if(visible&&si<segs.length&&!raf){segStart=0;raf=requestAnimationFrame(tick);}}).observe(svg);
+  setClaw(PARK.x,PARK.L,1);
+  return {update(m,H){
+    cancelAnimationFrame(raf);raf=0;segs=[];si=0;clearTimeout(timer);
+    buildPile(m);const h=haul(m);plan={h};setClaw(PARK.x,PARK.L,1);setFlap(1);
+    const parts=h.fl.filter(e=>e.n>0).map(e=>`${e.n} ${{ticket:'from referrals',tail:'from tailored applications',fit:'from quick applications to good-fit jobs',junk:'for poor-fit jobs'}[e.k]}`);
+    svg.setAttribute('aria-label',`A claw machine holding this week's applications: company buildings for good-fit jobs, a referral ticket, and junk for poor-fit jobs. Over 12 weeks this mix lands about ${h.tot} interviews${parts.length?': '+parts.join(', '):''}.`);
+    if(!reduce&&seen)timer=setTimeout(grab,450);
+  }};
+})();
+
 function render(){
   const H=+$('hours').value,S=+$('share').value/100;
   $('hoursV').textContent=H+' h';$('shareV').textContent=Math.round(S*100)+'%';
@@ -241,6 +378,7 @@ function render(){
   $('mBase').style.width=(base.p12*100)+'%';$('mBaseV').textContent=pct(base.p12);
   $('rApps').textContent=f1(m.apps);$('rInt').textContent=m.interviews.toFixed(2);$('rW').textContent=wk(m.w50);
   drawLanes(m);
+  if(CLAW)CLAW.update(m,H);
   $('why').innerHTML=explain(m,base,S);
   document.querySelectorAll('.try .btn').forEach(b=>b.setAttribute('aria-pressed',String(+b.dataset.h===H&&+b.dataset.s===Math.round(S*100))));
 }
