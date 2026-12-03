@@ -24,7 +24,7 @@ h2{font-size:26px;line-height:1.15;margin:44px 0 12px}
 .lede{font-size:clamp(17px,1.6vw,20px);max-width:62ch;margin:0 0 18px}
 .try{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin-bottom:28px;font-size:15px}
 .btn{font:inherit;font-weight:500;min-height:44px;padding:0 16px;border-radius:999px;border:1.5px solid var(--teal);background:transparent;color:var(--teal);cursor:pointer}
-.btn.pop{background:var(--tang);border-color:var(--tang);color:var(--ink)}
+.btn[aria-pressed="true"]{background:var(--tang);border-color:var(--tang);color:var(--ink)}
 .btn:focus-visible,input:focus-visible{outline:3px solid var(--tang);outline-offset:2px}
 .stage{display:grid;grid-template-columns:minmax(0,1.55fr) minmax(0,1fr);gap:20px;align-items:start}
 .pond{background:var(--sand);border-radius:22px;padding:18px 18px 10px}
@@ -79,8 +79,8 @@ circle.new{transform-box:fill-box;transform-origin:center;animation:pop .35s cub
 <h1>Do more job applications mean <span>more interviews?</span></h1>
 <p class="lede">The same 10 hours a week, spent two ways: a wide net of quick applications, or a few tailored ones and referrals.</p>
 <div class="try"><span>Try these first:</span>
-  <button class="btn" data-h="10" data-s="0">10 hours · 0% strategic</button>
-  <button class="btn pop" data-h="10" data-s="70">10 hours · 70% strategic</button>
+  <button class="btn" data-h="10" data-s="0" aria-pressed="false">10 hours · 0% strategic</button>
+  <button class="btn" data-h="10" data-s="70" aria-pressed="false">10 hours · 70% strategic</button>
 </div>
 
 <section class="stage">
@@ -152,7 +152,7 @@ circle.new{transform-box:fill-box;transform-origin:center;animation:pop .35s cub
   <li><a href="https://www.kickresume.com/en/press/job-application-experiment/">Kickresume: 204-application field test</a></li>
   <li><a href="https://huntr.co/research/job-search-trends-q2-2026">Huntr Q2 2026: interview rate per application falls as volume rises (a check, not used in the math)</a></li>
 </ul>
-<footer>Made for Advent of AI 2026.</footer>
+<footer>Made for <a href="https://advent.craftlions.ai/2026/day/2/">Door 2: X-ray</a> of <a href="https://advent.craftlions.ai/2026/">Advent of AI 2026</a> by craftlions: pick one behavior that is hard to explain, and build a small page where you change an input and watch what happens.</footer>
 </div>
 
 <script>
@@ -242,6 +242,7 @@ function render(){
   $('rApps').textContent=f1(m.apps);$('rInt').textContent=m.interviews.toFixed(2);$('rW').textContent=wk(m.w50);
   drawLanes(m);
   $('why').innerHTML=explain(m,base,S);
+  document.querySelectorAll('.try .btn').forEach(b=>b.setAttribute('aria-pressed',String(+b.dataset.h===H&&+b.dataset.s===Math.round(S*100))));
 }
 
 document.querySelectorAll('.try .btn').forEach(b=>b.addEventListener('click',()=>{$('hours').value=b.dataset.h;$('share').value=b.dataset.s;render();}));
