@@ -1,4 +1,4 @@
-# Wide net or strategic?
+# Do more job applications mean more interviews?
 
 An interactive explainer: https://reiteravan.github.io/job-search-explainer/
 
