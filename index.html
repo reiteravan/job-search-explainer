@@ -1,0 +1,256 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Wide net or strategic?</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,700&family=Fraunces:opsz,wght,SOFT@9..144,500..700,100&display=swap" rel="stylesheet">
+<style>
+/* VOICE: warm, editorial, quietly pointed (Van Hickman, System B)
+   IDEA: a job search as a pond of chances: many tiny ones or a few big ones
+   PICTURE: four lanes of dots, one dot per application, dot size = chance of an interview
+   COLOUR and TYPE: cream ground, sand panels, deep teal, ink, one tangerine pop; Fraunces + DM Sans
+   LAYOUT: title and lede, then the lanes beside the two sliders, the result, the rules */
+:root{--cream:#F8F0E3;--sand:#E7D7BE;--sand2:#D9C4A3;--teal:#155E5C;--ink:#2A2018;--muted:#6E6153;--tang:#EE6430;--line:#DCCAAE}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--cream);color:var(--ink);font:16px/1.55 "DM Sans",system-ui,-apple-system,"Segoe UI",sans-serif;overflow-x:clip}
+.wrap{max-width:1120px;margin:0 auto;padding:clamp(28px,4vw,56px) max(5vw,16px) 64px}
+h1,h2,.big{font-family:Fraunces,Georgia,serif;font-variation-settings:"SOFT" 100;font-weight:600;color:var(--teal)}
+h1{font-size:clamp(34px,5.2vw,52px);line-height:1.05;margin:0 0 14px;text-wrap:balance;max-width:18ch}
+h2{font-size:26px;line-height:1.15;margin:44px 0 12px}
+.lede{font-size:clamp(17px,1.6vw,20px);max-width:62ch;margin:0 0 18px}
+.try{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin-bottom:28px;font-size:15px}
+.btn{font:inherit;font-weight:500;min-height:44px;padding:0 16px;border-radius:999px;border:1.5px solid var(--teal);background:transparent;color:var(--teal);cursor:pointer}
+.btn.pop{background:var(--tang);border-color:var(--tang);color:var(--ink)}
+.btn:focus-visible,input:focus-visible{outline:3px solid var(--tang);outline-offset:2px}
+.stage{display:grid;grid-template-columns:minmax(0,1.55fr) minmax(0,1fr);gap:20px;align-items:start}
+.pond{background:var(--sand);border-radius:22px;padding:18px 18px 10px}
+.lane{padding:8px 0 10px;border-bottom:1px solid var(--line)}
+.lane:last-child{border-bottom:0}
+.lane .hd{display:flex;flex-wrap:wrap;justify-content:space-between;gap:2px 10px;font-size:14px}
+.lane .hd b{font-weight:700}
+.lane .hd span{color:var(--muted);font-variant-numeric:tabular-nums}
+.lane svg{display:block;width:100%;height:auto;margin-top:6px}
+.inpond{font-size:22px;margin:22px 0 8px}.pond .why{background:var(--cream);border:0;margin-bottom:8px}
+.key{font-size:13px;color:var(--muted);margin:8px 2px 0}
+.panel{background:#fff8ee;border:1px solid var(--line);border-radius:22px;padding:20px}
+label{font-weight:700;display:flex;justify-content:space-between;gap:10px}
+label output{font-family:Fraunces,Georgia,serif;font-size:22px;color:var(--teal);font-variant-numeric:tabular-nums}
+input[type=range]{width:100%;height:44px;accent-color:var(--teal);margin:0}
+.hint{font-size:13px;color:var(--muted);margin:-4px 0 18px}
+.result{border-top:1px solid var(--line);padding-top:16px;margin-top:4px}
+.big{font-size:clamp(48px,7vw,72px);line-height:1;margin:0}
+.result p{margin:6px 0 14px}
+.meter{display:grid;grid-template-columns:7.5em minmax(0,1fr) 3em;gap:8px;align-items:center;font-size:13px;margin:6px 0}
+.meter .t{height:12px;border-radius:6px;background:var(--sand)}
+.meter .f{height:100%;border-radius:6px;background:var(--teal);transition:width .25s}
+.meter.base .f{background:var(--sand2)}
+.meter em{font-style:normal;text-align:right;font-variant-numeric:tabular-nums}
+.stats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin-top:14px}
+.stats div{background:var(--cream);border-radius:12px;padding:10px}
+.stats b{display:block;font-size:22px;font-variant-numeric:tabular-nums}
+.stats span{font-size:12px;color:var(--muted)}
+.why{background:#fff8ee;border:1px solid var(--line);border-radius:18px;padding:16px 20px;max-width:78ch}
+.why p{margin:8px 0}
+.scroll{overflow-x:auto}
+table{width:100%;border-collapse:collapse;font-size:14px;background:#fff8ee;border-radius:14px;overflow:hidden}
+th,td{text-align:left;padding:9px 12px;border-bottom:1px solid var(--line);vertical-align:top}
+th{background:var(--sand);font-weight:700}
+td.num{white-space:nowrap}
+td input{width:74px;font:inherit;font-size:16px;padding:4px 6px;border:1px solid var(--line);border-radius:8px;background:#fff}
+.conf{font-size:12px;font-weight:700;padding:2px 8px;border-radius:999px;white-space:nowrap}
+.c1{background:var(--teal);color:var(--cream)}.c2{background:var(--sand);color:var(--ink)}.c3{background:transparent;border:1px dashed var(--muted);color:var(--muted)}
+ul{padding-left:20px}
+a{color:var(--teal)}
+.small{font-size:13px;color:var(--muted)}
+footer{margin-top:48px;padding-top:16px;border-top:1px solid var(--line);font-size:13px;color:var(--muted)}
+@keyframes pop{from{transform:scale(0);opacity:0}to{transform:scale(1);opacity:1}}
+circle.new{transform-box:fill-box;transform-origin:center;animation:pop .35s cubic-bezier(.3,1.5,.6,1) both}
+@media (prefers-reduced-motion:reduce){circle.new{animation:none}.meter .f{transition:none}}
+@media(max-width:820px){.stage{grid-template-columns:minmax(0,1fr)}.panel{order:-1}}
+@media(max-width:600px){table{font-size:13px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px}.stack td{display:flow-root;border:0;padding:3px 0 3px 8em}.stack td::before{content:attr(data-l);float:left;width:7.5em;margin-left:-8em;font-weight:700}}
+</style>
+</head>
+<body>
+<div class="wrap">
+<h1>Wide net or strategic?</h1>
+<p class="lede">For the same hours each week, this shows how your chance of a job offer changes when you move time from sending lots of quick applications to tailoring a few and asking for referrals.</p>
+<div class="try"><span>Try these first:</span>
+  <button class="btn" data-h="10" data-s="0">10 hours · 0% strategic</button>
+  <button class="btn pop" data-h="10" data-s="70">10 hours · 70% strategic</button>
+</div>
+
+<section class="stage">
+  <div class="pond" aria-label="Your applications this week">
+    <div id="lanes"></div>
+    <p class="key">One dot is one application this week. A bigger dot means a bigger chance of an interview.</p>
+    <h2 class="inpond">What's going on</h2>
+    <div class="why" id="why"></div>
+  </div>
+  <div class="panel">
+    <label for="hours">Hours a week on the search <output id="hoursV"></output></label>
+    <input id="hours" type="range" min="1" max="40" step="1" value="10">
+    <p class="hint">All methods together.</p>
+    <label for="share">Time spent strategically <output id="shareV"></output></label>
+    <input id="share" type="range" min="0" max="100" step="5" value="0">
+    <p class="hint">Referrals first, then tailored applications. The rest goes to quick generic ones.</p>
+    <p class="hint">These are starting assumptions. Scroll down to reset them for your search.</p>
+    <div class="result">
+      <p class="big" id="rP"></p>
+      <p>chance of at least one offer in 12 weeks</p>
+      <div class="meter"><span>Your mix</span><div class="t"><div class="f" id="mYou"></div></div><em id="mYouV"></em></div>
+      <div class="meter base"><span>All wide net</span><div class="t"><div class="f" id="mBase"></div></div><em id="mBaseV"></em></div>
+      <div class="stats">
+        <div><b id="rApps"></b><span>applications a week</span></div>
+        <div><b id="rInt"></b><span>interviews a week</span></div>
+        <div><b id="rW"></b><span>weeks to a 50% chance</span></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<h2>The rules (change any number)</h2>
+<div class="scroll">
+<table class="stack">
+  <thead><tr><th>Rule</th><th>Value</th><th>Where it comes from</th><th>Confidence</th></tr></thead>
+  <tbody>
+    <tr><td data-l="Rule">Generic application → interview</td><td data-l="Value" class="num"><input data-k="pGen" type="number" step="0.5" aria-label="Generic interview rate"> %</td><td data-l="Source">Applicants who applied directly, Ashby 2021–2024; generic résumés, TryApplyNow (10,000 pairs)</td><td data-l="Confidence"><span class="conf c1">Strong</span></td></tr>
+    <tr><td data-l="Rule">Tailored application → interview</td><td data-l="Value" class="num"><input data-k="pTail" type="number" step="0.5" aria-label="Tailored interview rate"> %</td><td data-l="Source">Tailored résumés, TryApplyNow (the company's own numbers)</td><td data-l="Confidence"><span class="conf c2">Medium</span></td></tr>
+    <tr><td data-l="Rule">Referral → interview</td><td data-l="Value" class="num"><input data-k="pRef" type="number" step="1" aria-label="Referral interview rate"> %</td><td data-l="Source">Referred candidates, Ashby 2021–2024</td><td data-l="Confidence"><span class="conf c1">Strong</span></td></tr>
+    <tr><td data-l="Rule">Interview → offer (generic and tailored)</td><td data-l="Value" class="num"><input data-k="oIn" type="number" step="0.5" aria-label="Offer rate after interview"> %</td><td data-l="Source">Direct applicants, Ashby. Assumes tailoring doesn't change this step; no data split it out.</td><td data-l="Confidence"><span class="conf c2">Medium</span></td></tr>
+    <tr><td data-l="Rule">Interview → offer (referral)</td><td data-l="Value" class="num"><input data-k="oRef" type="number" step="0.5" aria-label="Referral offer rate"> %</td><td data-l="Source">Referred candidates, Ashby</td><td data-l="Confidence"><span class="conf c1">Strong</span></td></tr>
+    <tr><td data-l="Rule">Time per generic application</td><td data-l="Value" class="num"><input data-k="tGen" type="number" step="5" aria-label="Minutes per generic application"> min</td><td data-l="Source">One person's 50-job experiment (dev.to)</td><td data-l="Confidence"><span class="conf c2">Weak</span></td></tr>
+    <tr><td data-l="Rule">Time per tailored application</td><td data-l="Value" class="num"><input data-k="tTail" type="number" step="5" aria-label="Minutes per tailored application"> min</td><td data-l="Source">Same experiment. AI tools may cut this a lot.</td><td data-l="Confidence"><span class="conf c2">Weak</span></td></tr>
+    <tr><td data-l="Rule">Time to earn one referral</td><td data-l="Value" class="num"><input data-k="tRef" type="number" step="0.5" aria-label="Hours per referral"> h</td><td data-l="Source">No source found: outreach, coffee chats, follow-up</td><td data-l="Confidence"><span class="conf c3">Guess</span></td></tr>
+    <tr><td data-l="Rule">Referrals you can get in a week</td><td data-l="Value" class="num"><input data-k="refCap" type="number" step="0.5" aria-label="Referrals per week"></td><td data-l="Source">No source: depends on your network</td><td data-l="Confidence"><span class="conf c3">Guess</span></td></tr>
+    <tr><td data-l="Rule">Good-fit postings you can find in a week</td><td data-l="Value" class="num"><input data-k="pool" type="number" step="1" aria-label="Good-fit postings per week"></td><td data-l="Source">No source: depends on your field and level</td><td data-l="Confidence"><span class="conf c3">Guess</span></td></tr>
+    <tr><td data-l="Rule">Poor-fit postings answer at this share of the good-fit rate</td><td data-l="Value" class="num"><input data-k="poor" type="number" step="5" aria-label="Poor-fit share"> %</td><td data-l="Source">Kickresume field test: 30 of 36 replies came from well-matched roles, but no rate by fit was given</td><td data-l="Confidence"><span class="conf c3">Guess</span></td></tr>
+  </tbody>
+</table>
+</div>
+<p><button class="btn" id="reset">Reset to the defaults</button></p>
+
+<h2>How the rules fit together</h2>
+<div class="why">
+<ul>
+  <li>Strategic hours go to referrals first, up to your weekly limit, then to tailored applications, up to the good-fit postings you can find.</li>
+  <li>Strategic hours with nowhere left to go spill over into generic applications.</li>
+  <li>Generic applications take whatever good-fit postings tailoring didn't use. After that they go to poor-fit postings, which answer less often.</li>
+  <li>Each application is its own chance: chance of an offer = chance of an interview × chance of an offer after the interview. Weeks are treated alike for 12 weeks.</li>
+</ul>
+<p class="small">Not included: fake job postings, burnout, getting better at interviews with practice, or the market speeding up or slowing down. The rates come from different datasets, so comparisons between methods are rough.</p>
+</div>
+
+<h2>Sources</h2>
+<ul class="small">
+  <li><a href="https://www.ashbyhq.com/talent-trends-report/reports/referrals">Ashby Talent Trends: conversion by source, 2021–2024</a></li>
+  <li><a href="https://www.tryapplynow.com/blog/why-generic-resumes-get-ignored">TryApplyNow: generic vs tailored résumés, 10,000 pairs</a></li>
+  <li><a href="https://dev.to/jasmeet7015/should-you-customize-your-resume-for-every-job-heres-what-i-learned-after-applying-to-100-roles-4bo3">dev.to: tailored vs generic, time per application</a></li>
+  <li><a href="https://www.kickresume.com/en/press/job-application-experiment/">Kickresume: 204-application field test</a></li>
+  <li><a href="https://huntr.co/research/job-search-trends-q2-2026">Huntr Q2 2026: interview rate per application falls as volume rises (a check, not used in the math)</a></li>
+</ul>
+<footer>Made for Advent of AI 2026.</footer>
+</div>
+
+<script>
+{
+const DEFAULTS={pGen:3,pTail:11,pRef:40,oIn:6,oRef:16,tGen:15,tTail:45,tRef:3,refCap:1,pool:8,poor:30};
+let R={...DEFAULTS};
+const $=id=>document.getElementById(id);
+const inputs=[...document.querySelectorAll('input[data-k]')];
+const syncInputs=()=>inputs.forEach(i=>{i.value=R[i.dataset.k];});
+
+function model(H,s){
+  const tGen=R.tGen/60,tTail=R.tTail/60,tRef=R.tRef,oIn=R.oIn/100,oRef=R.oRef/100;
+  let strat=H*s,wide=H*(1-s);
+  const refs=Math.max(0,Math.min(R.refCap,tRef>0?strat/tRef:0));strat-=refs*tRef;
+  const tail=Math.max(0,Math.min(R.pool,tTail>0?strat/tTail:0));strat-=tail*tTail;
+  const overflow=Math.max(0,strat);wide+=overflow;
+  const genApps=tGen>0?wide/tGen:0;
+  const genFit=Math.min(Math.max(0,R.pool-tail),genApps),genPoor=genApps-genFit;
+  const iG=R.pGen/100,iT=R.pTail/100,iR=R.pRef/100,iP=iG*R.poor/100;
+  const groups=[{n:refs,i:iR,o:oRef},{n:tail,i:iT,o:oIn},{n:genFit,i:iG,o:oIn},{n:genPoor,i:iP,o:oIn}];
+  let interviews=0,logNo=0;
+  for(const g of groups){interviews+=g.n*g.i;const q=Math.min(0.999999,g.i*g.o);logNo+=g.n*Math.log(1-q);}
+  return {refs,tail,genFit,genPoor,overflow,apps:refs+tail+genApps,interviews,
+    p12:1-Math.exp(12*logNo),w50:logNo<0?Math.log(0.5)/logNo:Infinity,
+    hPoor:genPoor*tGen,H,iG,iT,iR,iP};
+}
+const f1=x=>x.toFixed(1),pct=x=>Math.round(x*100)+'%';
+const wk=w=>!isFinite(w)?'never':w>520?'10+ yrs':w<1?'<1':w.toFixed(w<10?1:0);
+
+const LANES=[
+  {k:'refs',name:'Referrals',fill:'#155E5C',stroke:'#155E5C',p:'iR'},
+  {k:'tail',name:'Tailored applications',fill:'#F8F0E3',stroke:'#155E5C',p:'iT'},
+  {k:'genFit',name:'Generic, good-fit jobs',fill:'#2A2018',stroke:'#2A2018',p:'iG'},
+  {k:'genPoor',name:'Generic, poor-fit jobs',fill:'#B39A78',stroke:'#B39A78',p:'iP'}];
+const prev={refs:0,tail:0,genFit:0,genPoor:0};
+const lanesEl=$('lanes');
+lanesEl.innerHTML=LANES.map(l=>`<div class="lane"><div class="hd"><b>${l.name}</b><span id="c_${l.k}"></span></div><svg id="s_${l.k}" role="img"></svg></div>`).join('');
+let last=null;
+
+function drawLanes(m){
+  for(const l of LANES){
+    const svg=$('s_'+l.k),W=Math.max(200,svg.clientWidth||svg.parentNode.clientWidth);
+    const n=m[l.k],full=Math.floor(n+1e-9),frac=n-full;
+    const p=m[l.p],r=Math.max(2,Math.sqrt(p)*38),gap=4,step=2*r+gap;
+    const perRow=Math.max(1,Math.floor((W+gap)/step));
+    const count=full+(frac>0.05?1:0),shown=Math.min(count,perRow*8);
+    const rows=Math.max(1,Math.ceil(shown/perRow)),H=rows*step+2;
+    let out='';
+    for(let i=0;i<shown;i++){
+      const cx=r+1+(i%perRow)*step,cy=r+1+Math.floor(i/perRow)*step;
+      const op=(i===full&&frac>0)?Math.max(.25,frac):1;
+      const isNew=i>=Math.round(prev[l.k])?' class="new" style="animation-delay:'+Math.min(i-Math.round(prev[l.k]),30)*12+'ms"':'';
+      out+=`<circle cx="${cx.toFixed(1)}" cy="${cy.toFixed(1)}" r="${(r-0.75).toFixed(1)}" fill="${l.fill}" stroke="${l.stroke}" stroke-width="1.5" opacity="${op}"${isNew}/>`;
+    }
+    if(count===0) out=`<text x="0" y="14" font-size="13" fill="#6E6153">none this week</text>`;
+    svg.setAttribute('viewBox',`0 0 ${W} ${count===0?20:H}`);
+    svg.setAttribute('height',count===0?20:H);
+    svg.setAttribute('aria-label',`${f1(n)} ${l.name.toLowerCase()}`);
+    svg.innerHTML=out;
+    $('c_'+l.k).textContent=`${f1(n)} · ${(p*100).toFixed(p<0.01?1:0)}% interview chance each`+(count>shown?` · showing ${shown}`:'');
+    prev[l.k]=n;
+  }
+}
+
+function explain(m,base,S){
+  const tGen=R.tGen/60,tTail=R.tTail/60;
+  const ph=(i,o,t)=>t>0?i*o/t:0;
+  const hrRef=ph(R.pRef/100,R.oRef/100,R.tRef),hrTail=ph(R.pTail/100,R.oIn/100,tTail),hrFit=ph(R.pGen/100,R.oIn/100,tGen),hrPoor=ph(R.pGen/100*R.poor/100,R.oIn/100,tGen);
+  const ranked=[['a referral',hrRef],['a tailored application',hrTail],['a generic application to a good-fit job',hrFit],['a generic application to a poor-fit job',hrPoor]].sort((a,b)=>b[1]-a[1]);
+  let out=`<p><strong>What an hour buys you, as a chance of an offer:</strong> ${ranked.map(r=>`${r[0]} ${(r[1]*100).toFixed(2)}%`).join(' · ')}.</p>`;
+  const ratio=hrFit>0?hrTail/hrFit:0;
+  if(ratio>0&&ratio<1.4) out+=`<p>Hour for hour, tailoring only beats a generic application to a <em>good-fit</em> job by ${Math.round((ratio-1)*100)}%. The real gap shows up once the good-fit jobs run out and the wide net lands on poor-fit ones.</p>`;
+  if(m.genPoor>0.5) out+=`<p>${f1(m.genPoor)} of your applications this week go to poor-fit jobs. They take ${pct(m.hPoor/m.H)} of your time and bring in ${pct(m.genPoor*m.iP/Math.max(m.interviews,1e-9))} of your interviews.</p>`;
+  if(m.overflow>0.01) out+=`<p>You've hit the ceiling: no more referrals or good-fit jobs to tailor for, so ${f1(m.overflow)} strategic hours spill into generic applications. More strategy changes nothing from here. At this point the wide net isn't a mistake. It's where the extra time goes.</p>`;
+  if(S>0&&m.apps<base.apps&&m.interviews>base.interviews) out+=`<p>You're sending ${f1(base.apps-m.apps)} fewer applications than the all-wide-net version and still getting more interviews.</p>`;
+  if(S>0&&m.p12<base.p12-0.005) out+=`<p>Here the wide net wins. With these rules, the strategic time isn't buying enough.</p>`;
+  return out;
+}
+
+function render(){
+  const H=+$('hours').value,S=+$('share').value/100;
+  $('hoursV').textContent=H+' h';$('shareV').textContent=Math.round(S*100)+'%';
+  const m=model(H,S),base=model(H,0);last=m;
+  $('rP').textContent=pct(m.p12);
+  $('mYou').style.width=(m.p12*100)+'%';$('mYouV').textContent=pct(m.p12);
+  $('mBase').style.width=(base.p12*100)+'%';$('mBaseV').textContent=pct(base.p12);
+  $('rApps').textContent=f1(m.apps);$('rInt').textContent=m.interviews.toFixed(2);$('rW').textContent=wk(m.w50);
+  drawLanes(m);
+  $('why').innerHTML=explain(m,base,S);
+}
+
+document.querySelectorAll('.try .btn').forEach(b=>b.addEventListener('click',()=>{$('hours').value=b.dataset.h;$('share').value=b.dataset.s;render();}));
+$('hours').addEventListener('input',render);$('share').addEventListener('input',render);
+inputs.forEach(i=>i.addEventListener('input',()=>{const v=parseFloat(i.value);if(!isNaN(v)&&v>=0){R[i.dataset.k]=v;render();}}));
+$('reset').addEventListener('click',()=>{R={...DEFAULTS};syncInputs();render();});
+const ro=new ResizeObserver(()=>{if(last){for(const k in prev)prev[k]=last[k];drawLanes(last);}});
+ro.observe(lanesEl);
+syncInputs();render();
+}
+</script>
+</body>
+</html>
